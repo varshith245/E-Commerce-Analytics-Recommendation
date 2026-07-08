@@ -1,0 +1,378 @@
++==========================================================+
+|   E-COMMERCE RECOMMENDATION SYSTEM -- ML PIPELINE         |
++==========================================================+
+
+============================================================
+STEP 1: DATA GENERATION
+============================================================
+[Data Generation] Dataset generated: 5000 records, 14 columns
+[Data Generation] Saved to: D:\e-commers\data\ecommerce_data.csv
+[Data Generation] Purchase rate: 22.40%
+[Data Generation] Average rating: 3.55
+
+============================================================
+DATA PREPROCESSING
+============================================================
+[Preprocessing] Loaded dataset: (5000, 14)
+[Preprocessing] After cleaning: (5000, 14)
+[Preprocessing] Missing values: 0
+[Preprocessing] Duplicates removed: 0
+[Preprocessing] Encoded columns: ['Category', 'Gender', 'Location']
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Regression data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Classification data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Clustering data — 797 unique customers, 6 features
+
+============================================================
+EXPLORATORY DATA ANALYSIS
+============================================================
+
+--- Dataset Overview ---
+Shape: (5000, 14)
+
+Column Types:
+User_ID                 int64
+Product_ID              int64
+Category               object
+Price                 float64
+Rating                float64
+Browsing_Time         float64
+Previous_Purchases      int64
+Cart_Addition           int64
+Purchase_Status         int64
+Age                     int64
+Gender                 object
+Location               object
+Discount_Applied        int64
+Total_Spending        float64
+dtype: object
+
+Basic Statistics:
+       User_ID  Product_ID    Price  ...      Age  Discount_Applied  Total_Spending
+count  5000.00     5000.00  5000.00  ...  5000.00           5000.00         5000.00
+mean    401.83      101.73   130.64  ...    43.48              0.45          275.04
+std     231.38       57.66   167.98  ...    15.04              0.50          170.93
+min       1.00        1.00     3.06  ...    18.00              0.00            0.00
+25%     200.75       52.00    33.30  ...    30.00              0.00          150.72
+50%     403.00      102.00    64.37  ...    43.00              0.00          240.00
+75%     605.00      152.00   144.79  ...    56.00              1.00          364.61
+max     800.00      200.00   799.70  ...    69.00              1.00         1354.92
+
+[8 rows x 11 columns]
+
+Purchase Rate: 22.40%
+Average Rating: 3.55
+Average Price: $130.64
+[EDA] Saved: rating_distribution.png
+[EDA] Saved: price_distribution.png
+[EDA] Saved: purchases_by_category.png
+[EDA] Saved: avg_rating_by_category.png
+[EDA] Saved: browsing_vs_purchase.png
+[EDA] Saved: spending_distribution.png
+[EDA] Saved: purchase_by_discount.png
+[EDA] Saved: correlation_heatmap.png
+[EDA] Saved: age_distribution.png
+[EDA] Saved: browsing_time_distribution.png
+
+[EDA] All 11 plots saved to: D:\e-commers\outputs\plots/
+
+============================================================
+PART A: REGRESSION — RATING PREDICTION
+============================================================
+
+--- Linear Regression Metrics ---
+  MAE: 0.6375
+  MSE: 0.6083
+  RMSE: 0.7800
+  R2_Score: 0.0829
+
+--- Ridge Regression Metrics ---
+  MAE: 0.6375
+  MSE: 0.6083
+  RMSE: 0.7800
+  R2_Score: 0.0829
+
+--- Model Comparison ---
+  Metric  Linear Regression  Ridge Regression
+     MAE           0.637545          0.637545
+     MSE           0.608344          0.608344
+    RMSE           0.779964          0.779964
+R2_Score           0.082855          0.082855
+
+--- Sample Predictions (Ridge) ---
+  Actual: 2.3 → Predicted: 3.47
+  Actual: 2.6 → Predicted: 3.23
+  Actual: 3.2 → Predicted: 3.77
+  Actual: 4.1 → Predicted: 3.76
+  Actual: 4.2 → Predicted: 3.51
+[Regression] Saved: regression_actual_vs_predicted.png
+[Regression] Saved: regression_residuals.png
+[Regression] Saved: regression_coefficients.png
+
+============================================================
+PART B: CLASSIFICATION — PURCHASE PREDICTION
+============================================================
+
+--- Logistic Regression Metrics ---
+  Accuracy: 0.8270
+  Precision: 0.6509
+  Recall: 0.4911
+  F1_Score: 0.5598
+  ROC_AUC: 0.8476
+
+--- Detailed Classification Report ---
+               precision    recall  f1-score   support
+
+Not Purchased       0.86      0.92      0.89       776
+    Purchased       0.65      0.49      0.56       224
+
+     accuracy                           0.83      1000
+    macro avg       0.76      0.71      0.73      1000
+ weighted avg       0.82      0.83      0.82      1000
+
+--- Sample Predictions ---
+  Purchase Likelihood: No | Probability: 5%
+  Purchase Likelihood: No | Probability: 26%
+  Purchase Likelihood: Yes | Probability: 79%
+  Purchase Likelihood: No | Probability: 20%
+  Purchase Likelihood: No | Probability: 12%
+[Classification] Saved: classification_confusion_matrix.png
+[Classification] Saved: classification_roc_curve.png
+[Classification] Saved: classification_feature_importance.png
+[Classification] Saved: classification_probability_dist.png
+
+============================================================
+PART C: CLUSTERING — CUSTOMER SEGMENTATION
+============================================================
+
+--- Finding Optimal Number of Clusters ---
+  K=2: Inertia=3894.5, Silhouette=0.1719
+  K=3: Inertia=3487.8, Silhouette=0.1607
+  K=4: Inertia=3165.4, Silhouette=0.1574
+  K=5: Inertia=2906.3, Silhouette=0.1486
+  K=6: Inertia=2725.4, Silhouette=0.1477
+  K=7: Inertia=2582.1, Silhouette=0.1331
+  K=8: Inertia=2484.1, Silhouette=0.1295
+  K=9: Inertia=2360.5, Silhouette=0.1347
+  K=10: Inertia=2268.2, Silhouette=0.1338
+
+  → Best K by Silhouette Score: 2
+
+--- Training K-Means with K=4 ---
+  Inertia: 3165.43
+  Silhouette Score: 0.1574
+
+--- Cluster Profiles ---
+         Browsing_Time  Previous_Purchases  Average_Rating  Total_Spending  Cart_Addition_Count  Discount_Usage  Size  Size_Pct
+Cluster                                                                                                                        
+0                 8.21                5.55            3.78         1458.91                 1.36            0.65   175      22.0
+1                16.20                4.53            3.48         1312.74                 1.56            0.44   127      15.9
+2                 7.45                4.54            3.40         1285.07                 0.93            0.33   256      32.1
+3                 9.54                5.39            3.56         2611.66                 3.16            0.46   239      30.0
+
+--- Segment Interpretation ---
+
+  Cluster 0 (175 customers, 22.0%):
+    → High-value frequent buyers
+
+  Cluster 1 (127 customers, 15.9%):
+    → Active browsers with low purchases
+
+  Cluster 2 (256 customers, 32.1%):
+    → Casual/low-engagement customers
+
+  Cluster 3 (239 customers, 30.0%):
+    → High-value frequent buyers
+[Clustering] Saved: clustering_elbow_silhouette.png
+[Clustering] Saved: clustering_pca.png
+[Clustering] Saved: clustering_profiles.png
+[Clustering] Saved: clustering_sizes.png
+
+============================================================
+PART D: HYPERPARAMETER OPTIMIZATION
+============================================================
+
+--- Tuning Ridge Regression ---
+  Best Parameters: {'alpha': 50.0}
+  Best CV Score (neg MSE): -0.5989
+  Before Tuning — MAE: 0.6375, R²: 0.0829
+  After Tuning  — MAE: 0.6376, R²: 0.0828
+
+--- Tuning Logistic Regression ---
+  Best Parameters: {'C': 1.0, 'max_iter': 500, 'penalty': 'l1', 'solver': 'saga'}
+  Best CV Score (F1): 0.5512
+  Before Tuning — Accuracy: 0.8270, F1: 0.5598
+  After Tuning  — Accuracy: 0.8270, F1: 0.5598
+
+--- Tuning K-Means Clustering ---
+  Best Configuration:
+    n_clusters: 2
+    init: k-means++
+    Silhouette Score: 0.1719
+    Inertia: 3894.51
+[Tuning] Saved: tuning_before_after.png
+[Tuning] Saved: tuning_kmeans.png
+
+============================================================
+PART E: MODEL EVALUATION & BUSINESS ALIGNMENT
+============================================================
+
+--- Model Comparison Table ---
+              Model               ML Task    MAE   RMSE R² Score Accuracy F1 Score ROC-AUC Silhouette
+  Linear Regression     Rating Prediction 0.6375 0.7800   0.0829        -        -       -          -
+   Ridge Regression     Rating Prediction 0.6375 0.7800   0.0829        -        -       -          -
+Logistic Regression   Purchase Prediction      -      -        -   0.8270   0.5598  0.8476          -
+ K-Means Clustering Customer Segmentation      -      -        -        -        -       -     0.1574
+
+[Evaluation] Comparison table saved to: D:\e-commers\outputs\results/model_comparison.csv
+
+--- Business Goal Alignment ---
+                       Business Goal                          ML Approach
+   Recommend products users may like       Regression (Rating Prediction)
+Predict whether a user will purchase Classification (Logistic Regression)
+             Group similar customers                 Clustering (K-Means)
+          Improve campaign targeting          Classification + Clustering
+           Increase sales conversion Recommendation + Purchase Prediction
+         Improve customer experience         Personalized recommendations
+[Evaluation] Saved: model_comparison.png
+
+[Evaluation] Report saved to: D:\e-commers\outputs\results\final_report.txt
+
+======================================================================
+E-COMMERCE RECOMMENDATION SYSTEM — FINAL REPORT
+======================================================================
+
+
+1. REGRESSION — RATING PREDICTION
+----------------------------------------
+
+Linear Regression:
+  MAE: 0.6375
+  MSE: 0.6083
+  RMSE: 0.7800
+  R2_Score: 0.0829
+
+Ridge Regression:
+  MAE: 0.6375
+  MSE: 0.6083
+  RMSE: 0.7800
+  R2_Score: 0.0829
+
+  → Ridge Regression performs equally or better due to regularization.
+
+  Business Impact: Rating prediction helps recommend products
+  that users are likely to rate highly, improving user satisfaction.
+
+
+2. CLASSIFICATION — PURCHASE PREDICTION
+----------------------------------------
+  Accuracy: 0.8270
+  Precision: 0.6509
+  Recall: 0.4911
+  F1_Score: 0.5598
+  ROC_AUC: 0.8476
+
+  Business Impact: Purchase prediction enables personalized
+  recommendations, targeted discounts, and cart recovery campaigns.
+
+
+3. CLUSTERING — CUSTOMER SEGMENTATION
+----------------------------------------
+  Number of Clusters: 4
+  Inertia: 3165.43
+  Silhouette Score: 0.1574
+
+  Cluster Profiles:
+         Browsing_Time  Previous_Purchases  Average_Rating  Total_Spending  Cart_Addition_Count  Discount_Usage  Size  Size_Pct
+Cluster                                                                                                                        
+0                 8.21                5.55            3.78         1458.91                 1.36            0.65   175      22.0
+1                16.20                4.53            3.48         1312.74                 1.56            0.44   127      15.9
+2                 7.45                4.54            3.40         1285.07                 0.93            0.33   256      32.1
+3                 9.54                5.39            3.56         2611.66                 3.16            0.46   239      30.0
+
+  Business Impact: Customer segmentation enables targeted
+  marketing, loyalty programs, and personalized experiences.
+
+
+4. HYPERPARAMETER TUNING RESULTS
+----------------------------------------
+
+  Ridge Regression Best Alpha: {'alpha': 50.0}
+  Logistic Regression Best Params: {'C': 1.0, 'max_iter': 500, 'penalty': 'l1', 'solver': 'saga'}
+  K-Means Best Config: n_clusters=2, init=k-means++
+
+
+5. BUSINESS GOAL ALIGNMENT
+----------------------------------------
+                       Business Goal                          ML Approach
+   Recommend products users may like       Regression (Rating Prediction)
+Predict whether a user will purchase Classification (Logistic Regression)
+             Group similar customers                 Clustering (K-Means)
+          Improve campaign targeting          Classification + Clustering
+           Increase sales conversion Recommendation + Purchase Prediction
+         Improve customer experience         Personalized recommendations
+
+
+6. CONCLUSION
+----------------------------------------
+
+The e-commerce recommendation system combines regression, classification,
+and clustering to solve different business problems:
+
+• Regression models predict user ratings, enabling the platform to
+  recommend products that users are likely to enjoy.
+
+• Logistic regression predicts purchase likelihood, helping identify
+  users who are ready to buy and enabling targeted marketing.
+
+• K-Means clustering segments customers into distinct groups, allowing
+  the business to tailor strategies for each segment.
+
+By tuning hyperparameters, model performance was optimized for each task.
+The combination of these models provides a comprehensive recommendation
+system that can improve customer experience, increase conversion rates,
+and drive revenue growth.
+
+======================================================================
+END OF REPORT
+======================================================================
+
++==========================================================+
+|   PIPELINE COMPLETE                                      |
++==========================================================+
+
+  Total execution time: 49.1 seconds
+  Dataset: D:\e-commers\data\ecommerce_data.csv
+  Plots saved to: D:\e-commers\outputs\plots
+  Results saved to: D:\e-commers\outputs\results
+
+  Files generated:
+    outputs/plots\age_distribution.png
+    outputs/plots\avg_rating_by_category.png
+    outputs/plots\browsing_time_distribution.png
+    outputs/plots\browsing_vs_purchase.png
+    outputs/plots\classification_confusion_matrix.png
+    outputs/plots\classification_feature_importance.png
+    outputs/plots\classification_probability_dist.png
+    outputs/plots\classification_roc_curve.png
+    outputs/plots\clustering_elbow_silhouette.png
+    outputs/plots\clustering_pca.png
+    outputs/plots\clustering_profiles.png
+    outputs/plots\clustering_sizes.png
+    outputs/plots\correlation_heatmap.png
+    outputs/plots\model_comparison.png
+    outputs/plots\price_distribution.png
+    outputs/plots\purchase_by_discount.png
+    outputs/plots\purchases_by_category.png
+    outputs/plots\rating_distribution.png
+    outputs/plots\regression_actual_vs_predicted.png
+    outputs/plots\regression_coefficients.png
+    outputs/plots\regression_residuals.png
+    outputs/plots\spending_distribution.png
+    outputs/plots\tuning_before_after.png
+    outputs/plots\tuning_kmeans.png
+    outputs/results\final_report.txt
+    outputs/results\model_comparison.csv
+
+  [OK] All tasks completed successfully!

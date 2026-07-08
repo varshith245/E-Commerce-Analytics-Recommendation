@@ -1,0 +1,5 @@
+Model,ML Task,MAE,RMSE,R² Score,Accuracy,F1 Score,ROC-AUC,Silhouette,Business Value
+Linear Regression,Rating Prediction,0.6375450763241913,0.7799639922552556,0.08285509567356442,-,-,-,-,Recommend products users may rate highly
+Ridge Regression,Rating Prediction,0.6375454072485273,0.7799639647176103,0.08285516043555563,-,-,-,-,Recommend products with regularized prediction
+Logistic Regression,Purchase Prediction,-,-,-,0.827,0.5597964376590331,0.8476274852724595,-,Identify users likely to purchase
+K-Means Clustering,Customer Segmentation,-,-,-,-,-,-,0.15738556560794018,Create targeted marketing strategies

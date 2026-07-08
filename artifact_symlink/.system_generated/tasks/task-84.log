@@ -1,0 +1,125 @@
+
+============================================================
+DATA PREPROCESSING
+============================================================
+[Preprocessing] Loaded dataset: (5000, 14)
+[Preprocessing] After cleaning: (5000, 14)
+[Preprocessing] Missing values: 0
+[Preprocessing] Duplicates removed: 0
+[Preprocessing] Encoded columns: ['Category', 'Gender', 'Location']
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Regression data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Classification data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Clustering data — 797 unique customers, 6 features
+Dashboard server starting on http://127.0.0.1:5000
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 524-430-128
+127.0.0.1 - - [05/Jul/2026 21:02:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/browsing_time_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/correlation_heatmap.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/price_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/age_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/rating_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/browsing_vs_purchase.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/purchase_by_discount.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/spending_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/purchases_by_category.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/avg_rating_by_category.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/clustering_pca.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/tuning_before_after.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:41] "GET /static/plots/model_comparison.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:02:42] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [05/Jul/2026 21:15:37] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:15:47] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:15:50] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:15:56] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:20] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:20] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:21] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:21] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:21] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:21] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:16:35] "POST /api/predict/purchase HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:17:49] "POST /api/predict/purchase HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:17:53] "POST /api/predict/purchase HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:18:07] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:18:08] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:18:24] "POST /api/predict/rating HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/correlation_heatmap.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/rating_distribution.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/price_distribution.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/age_distribution.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/browsing_time_distribution.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/browsing_vs_purchase.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/purchase_by_discount.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/spending_distribution.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/purchases_by_category.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/avg_rating_by_category.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/clustering_pca.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/tuning_before_after.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:19:21] "GET /static/plots/model_comparison.png HTTP/1.1" 304 -
+127.0.0.1 - - [05/Jul/2026 21:22:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:30] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/correlation_heatmap.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/rating_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/price_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/age_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/browsing_time_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/browsing_vs_purchase.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/purchase_by_discount.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/spending_distribution.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/purchases_by_category.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/avg_rating_by_category.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/tuning_before_after.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/clustering_pca.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:31] "GET /static/plots/model_comparison.png HTTP/1.1" 200 -
+127.0.0.1 - - [05/Jul/2026 21:22:32] "GET /favicon.ico HTTP/1.1" 404 -
+ * Detected change in 'D:\\e-commers\\src\\clustering_model.py', reloading
+
+============================================================
+DATA PREPROCESSING
+============================================================
+[Preprocessing] Loaded dataset: (5000, 14)
+[Preprocessing] After cleaning: (5000, 14)
+[Preprocessing] Missing values: 0
+[Preprocessing] Duplicates removed: 0
+[Preprocessing] Encoded columns: ['Category', 'Gender', 'Location']
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Regression data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Classification data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Clustering data — 797 unique customers, 6 features
+Dashboard server starting on http://127.0.0.1:5000
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 524-430-128
+ * Detected change in 'C:\\Users\\varshith d\\AppData\\Roaming\\Python\\Python310\\site-packages\\matplotlib\\_mathtext.py', reloading
+ * Detected change in 'C:\\Users\\varshith d\\AppData\\Roaming\\Python\\Python310\\site-packages\\pyparsing\\helpers.py', reloading
+
+============================================================
+DATA PREPROCESSING
+============================================================
+[Preprocessing] Loaded dataset: (5000, 14)
+[Preprocessing] After cleaning: (5000, 14)
+[Preprocessing] Missing values: 0
+[Preprocessing] Duplicates removed: 0
+[Preprocessing] Encoded columns: ['Category', 'Gender', 'Location']
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Regression data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Features scaled: 7 features
+[Preprocessing] Classification data — Train: (4000, 7), Test: (1000, 7)
+[Preprocessing] Clustering data — 797 unique customers, 6 features
+Dashboard server starting on http://127.0.0.1:5000
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 524-430-128

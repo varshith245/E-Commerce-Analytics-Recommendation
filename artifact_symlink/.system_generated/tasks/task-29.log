@@ -1,0 +1,6 @@
+Successfully scheduled one-shot timer.
+Expected to fire at: 2026-07-05T20:32:23+05:30
+Prompt: Check if pip install has completed and proceed to run the main pipeline.
+
+[2026-07-05T20:31:33+05:30] Still waiting. Remaining time: 50s
+[2026-07-05T20:31:42+05:30] Timer cancelled: agent received a message during wait.
